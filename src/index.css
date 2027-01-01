@@ -1,0 +1,139 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Light palette from Chukta Stitch design */
+  --color-light-primary: #973311;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #B84A27;
+  --color-light-on-primary-container: #FFECE7;
+  --color-light-secondary: #1D6A51;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #A7F2D2;
+  --color-light-on-secondary-container: #154E3C;
+  --color-light-tertiary: #005C7A;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #00769B;
+  --color-light-on-tertiary-container: #E1F3FF;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #FCF9F6;
+  --color-light-on-background: #1B1C1A;
+  --color-light-surface: #FCF9F6;
+  --color-light-surface-dim: #DCDAD7;
+  --color-light-surface-bright: #FCF9F6;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F6F3F0;
+  --color-light-surface-container: #F0EDEA;
+  --color-light-surface-container-high: #EAE8E5;
+  --color-light-surface-container-highest: #E5E2DF;
+  --color-light-on-surface: #1B1C1A;
+  --color-light-surface-variant: #FCDCD3;
+  --color-light-on-surface-variant: #57423C;
+  --color-light-outline: #8B716A;
+  --color-light-outline-variant: #DEC0B8;
+  --color-light-inverse-surface: #31302F;
+  --color-light-inverse-on-surface: #F3F0ED;
+  --color-light-inverse-primary: #FFB59F;
+
+  /* Dark palette from Chukta Stitch design */
+  --color-dark-primary: #FFB59F;
+  --color-dark-on-primary: #5E1600;
+  --color-dark-primary-container: #B84A27;
+  --color-dark-on-primary-container: #FFECE7;
+  --color-dark-secondary: #8CD5B7;
+  --color-dark-on-secondary: #003828;
+  --color-dark-secondary-container: #005941;
+  --color-dark-on-secondary-container: #A7F2D2;
+  --color-dark-tertiary: #7DD1FA;
+  --color-dark-on-tertiary: #003547;
+  --color-dark-tertiary-container: #00769B;
+  --color-dark-on-tertiary-container: #E1F3FF;
+  --color-dark-error: #FFB4AB;
+  --color-dark-on-error: #690005;
+  --color-dark-error-container: #93000A;
+  --color-dark-on-error-container: #FFDAD6;
+  --color-dark-background: #131312;
+  --color-dark-on-background: #E5E2DF;
+  --color-dark-surface: #131312;
+  --color-dark-surface-dim: #131312;
+  --color-dark-surface-bright: #393937;
+  --color-dark-surface-container-lowest: #0E0E0D;
+  --color-dark-surface-container-low: #1B1C1A;
+  --color-dark-surface-container: #20201E;
+  --color-dark-surface-container-high: #2A2A28;
+  --color-dark-surface-container-highest: #353533;
+  --color-dark-on-surface: #E5E2DF;
+  --color-dark-surface-variant: #3D2B26;
+  --color-dark-on-surface-variant: #DEC0B8;
+  --color-dark-outline: #A68B83;
+  --color-dark-outline-variant: #493833;
+  --color-dark-inverse-surface: #E5E2DF;
+  --color-dark-inverse-on-surface: #31302F;
+  --color-dark-inverse-primary: #A53C1A;
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-headline: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-title: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-label: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FCF9F6;
+    color: #1B1C1A;
+  }
+
+  html.dark {
+    background-color: #131312;
+    color: #E5E2DF;
+  }
+
+  body {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-invoice, #printable-invoice * {
+    visibility: visible;
+  }
+  #printable-invoice {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #ffffff !important;
+    color: #1B1C1A !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 24px !important;
+  }
+}

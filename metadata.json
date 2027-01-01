@@ -1,0 +1,6 @@
+{
+  "name": "Chukta",
+  "description": "Simple GST billing, UPI links, and udhar tracking built for Indian freelancers and boutique studios.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
