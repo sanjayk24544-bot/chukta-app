@@ -16,10 +16,10 @@ export function WelcomeLogin({
   onComplete,
 }: WelcomeLoginProps) {
   const [plan, setPlan] = useState<PlanId>(selectedPlan);
-  const [ownerName, setOwnerName] = useState(profile.ownerName);
-  const [studioName, setStudioName] = useState(profile.studioName);
-  const [email, setEmail] = useState(profile.email);
-  const [upiId, setUpiId] = useState(profile.upiId);
+  const [ownerName, setOwnerName] = useState('');
+  const [studioName, setStudioName] = useState('');
+  const [email, setEmail] = useState('');
+  const [upiId, setUpiId] = useState('');
   const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = (e: FormEvent) => {
@@ -123,7 +123,7 @@ export function WelcomeLogin({
                 type="text"
                 value={ownerName}
                 onChange={(e) => setOwnerName(e.target.value)}
-                placeholder="Aarav Kulkarni"
+                placeholder="Enter your full name"
                 className="w-full px-3.5 py-2.5 rounded-md bg-light-background dark:bg-dark-background border border-light-outline-variant dark:border-dark-outline-variant text-[14px] text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary/40 dark:focus:ring-dark-primary/40"
               />
             </label>
@@ -136,7 +136,7 @@ export function WelcomeLogin({
                 type="text"
                 value={studioName}
                 onChange={(e) => setStudioName(e.target.value)}
-                placeholder="Aarav Design Works"
+                placeholder="Enter your studio or business name"
                 className="w-full px-3.5 py-2.5 rounded-md bg-light-background dark:bg-dark-background border border-light-outline-variant dark:border-dark-outline-variant text-[14px] text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary/40 dark:focus:ring-dark-primary/40"
               />
             </label>
@@ -149,7 +149,7 @@ export function WelcomeLogin({
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="aarav@designworks.in"
+                placeholder="you@example.com"
                 className="w-full px-3.5 py-2.5 rounded-md bg-light-background dark:bg-dark-background border border-light-outline-variant dark:border-dark-outline-variant text-[14px] text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary/40 dark:focus:ring-dark-primary/40"
               />
             </label>
@@ -162,7 +162,7 @@ export function WelcomeLogin({
                 type="text"
                 value={upiId}
                 onChange={(e) => setUpiId(e.target.value)}
-                placeholder="name@okaxis"
+                placeholder="yourname@okaxis"
                 className="w-full px-3.5 py-2.5 rounded-md bg-light-background dark:bg-dark-background border border-light-outline-variant dark:border-dark-outline-variant text-[14px] font-mono text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary/40 dark:focus:ring-dark-primary/40"
               />
             </label>
